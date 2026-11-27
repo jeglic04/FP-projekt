@@ -1,0 +1,13 @@
+1. Najprej bova napisali algoritem za tgd(G)
+To je najpomembnejši del projekta. Uporabili bova algoritem BFS (Breadth-First Search oziroma iskanje v širino).
+
+Za vsako začetno vozlišče \(u\) izračunamo:
+- dist[v]: razdaljo od vozlišča \(u\) do vozlišča \(v\).
+- sigma[v]: število najkrajših poti od \(u\) do \(v\).
+Ko obiščemo vozlišče \(v\), število najkrajših poti izračunamo kot vsoto števila najkrajših poti do vseh njegovih sosedov, ki so eno raven bližje začetnemu vozlišču.
+
+Tako se izognemo naštevanju vseh najkrajših poti.
+Ustvariva datoteko tgd.py
+
+Poleg funkcije tgd (G) ustvarimo funkcijo wiener_index(G), 
+ker navodila zahtevajo primerjavo obeh grafovskih invariantov
