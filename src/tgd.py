@@ -87,3 +87,38 @@ def wiener_index(G):
             total += dist[target]
 
     return total
+
+def count_cycles(G, k):
+    """
+    Presteje enostavne cikle dolzine k v grafu G.
+    """
+    vertices = sorted(G.vertices())
+    count = 0
+
+    for start in vertices:
+        path = [start]
+        visited = {start}
+
+        def dfs(current):
+            nonlocal count
+
+            if len(path) == k:
+                if G.has_edge(current, start) and path[1] < path[-1]:
+                    count += 1
+                return
+
+            for v in G.neighbors(current):
+                if v > start and v not in visited:
+                    visited.add(v)
+                    path.append(v)
+
+                    dfs(v)
+
+                    path.pop()
+                    visited.remove(v)
+
+        dfs(start)
+
+    return count
+#Funkcija prešteje enostavne cikle dolžine k, 
+#pri čemer vsak cikel upošteva samo enkrat.
